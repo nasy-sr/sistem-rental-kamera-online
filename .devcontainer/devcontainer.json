@@ -1,0 +1,14 @@
+{
+  "name": "Sistem Rental Kamera Online (Laravel 11)",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "forwardPorts": [8000, 8025, 3306],
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "bmewburn.vscode-intelephense-client",
+        "onecentlin.laravel-blade",
+        "bradlc.vscode-tailwindcss"
+      ]
+    }
+  }
+}
