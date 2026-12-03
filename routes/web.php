@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminKatalogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\KetersediaanController;
 use App\Http\Controllers\ProfilController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
@@ -13,6 +14,7 @@ Route::get('/', [KatalogController::class, 'home'])->name('home');
 Route::get('/produk', [KatalogController::class, 'index'])->name('katalog.index');
 Route::get('/kategori/{slug}', [KatalogController::class, 'direktori'])->name('katalog.direktori');
 Route::get('/produk/{slug}', [KatalogController::class, 'show'])->name('katalog.show');
+Route::get('/produk/{produk}/cek-ketersediaan', [KetersediaanController::class, 'cek'])->name('katalog.cek-ketersediaan');
 Route::post('/mode-teks', [KatalogController::class, 'toggleModeTeks'])->name('mode-teks.toggle');
 
 // Guest Auth (KF01)
