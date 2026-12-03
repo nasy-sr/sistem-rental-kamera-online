@@ -2,11 +2,13 @@
 
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminKatalogController;
+use App\Http\Controllers\AdminKontenController;
 use App\Http\Controllers\AdminPengaturanController;
 use App\Http\Controllers\AdminPengembalianController;
 use App\Http\Controllers\AdminPenggunaController;
 use App\Http\Controllers\AdminTransaksiController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BantuanController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\KetersediaanController;
@@ -17,13 +19,14 @@ use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// Katalog & Pencarian Publik (KF02, KF03)
+// Katalog, Pencarian & Bantuan Publik (KF02, KF03, KF08)
 Route::get('/', [KatalogController::class, 'home'])->name('home');
 Route::get('/produk', [KatalogController::class, 'index'])->name('katalog.index');
 Route::get('/kategori/{slug}', [KatalogController::class, 'direktori'])->name('katalog.direktori');
 Route::get('/produk/{slug}', [KatalogController::class, 'show'])->name('katalog.show');
 Route::get('/produk/{produk}/cek-ketersediaan', [KetersediaanController::class, 'cek'])->name('katalog.cek-ketersediaan');
 Route::post('/mode-teks', [KatalogController::class, 'toggleModeTeks'])->name('mode-teks.toggle');
+Route::get('/bantuan', [BantuanController::class, 'index'])->name('bantuan.index');
 
 // Keranjang Publik/Penyewa (KF04)
 Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
@@ -71,7 +74,7 @@ Route::middleware(['auth', 'role:penyewa'])->prefix('penyewa')->name('penyewa.')
     Route::post('/pembayaran/{pembayaran}/simulasi', [PembayaranController::class, 'simulasiBayar'])->name('pembayaran.simulasi');
 });
 
-// Area Admin (KF01.j, KF05, KF06, KF07)
+// Area Admin (KF01.j, KF05, KF06, KF07, KF08)
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
     Route::get('/laporan/csv', [AdminDashboardController::class, 'exportCsv'])->name('laporan.csv');
@@ -94,4 +97,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
     Route::get('/pengaturan', [AdminPengaturanController::class, 'index'])->name('pengaturan.index');
     Route::put('/pengaturan', [AdminPengaturanController::class, 'update'])->name('pengaturan.update');
+
+    Route::get('/konten', [AdminKontenController::class, 'index'])->name('konten.index');
+    Route::post('/pengumuman', [AdminKontenController::class, 'storePengumuman'])->name('pengumuman.store');
+    Route::post('/faq', [AdminKontenController::class, 'storeFaq'])->name('faq.store');
 });
