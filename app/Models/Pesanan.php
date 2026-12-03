@@ -29,4 +29,6 @@ class Pesanan extends Model
 
     public function pengguna() { return $this->belongsTo(User::class, 'pengguna_id'); }
     public function items() { return $this->hasMany(PesananItem::class, 'pesanan_id'); }
+    public function pembayaran() { return $this->hasOne(Pembayaran::class, 'pesanan_id')->latestOfMany(); }
+    public function jaminan() { return $this->hasOne(Jaminan::class, 'pesanan_id'); }
 }

@@ -1,10 +1,12 @@
 <?php
 
 use App\Http\Controllers\AdminKatalogController;
+use App\Http\Controllers\AdminTransaksiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\KetersediaanController;
+use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\ProfilController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
@@ -49,7 +51,7 @@ Route::middleware('auth')->group(function () {
     })->middleware('throttle:6,1')->name('verification.send');
 });
 
-// Area Penyewa (KF01.j, KF04)
+// Area Penyewa (KF01.j, KF04, KF05)
 Route::middleware(['auth', 'role:penyewa'])->prefix('penyewa')->name('penyewa.')->group(function () {
     Route::get('/dashboard', fn () => view('penyewa.dashboard'))->name('dashboard');
     Route::get('/profil', [ProfilController::class, 'edit'])->name('profil');
@@ -60,13 +62,21 @@ Route::middleware(['auth', 'role:penyewa'])->prefix('penyewa')->name('penyewa.')
     Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
     Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->name('pesanan.show');
     Route::post('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])->name('pesanan.batal');
+
+    Route::post('/pesanan/{pesanan}/bayar', [PembayaranController::class, 'buat'])->name('pembayaran.buat');
+    Route::post('/pembayaran/{pembayaran}/simulasi', [PembayaranController::class, 'simulasiBayar'])->name('pembayaran.simulasi');
 });
 
-// Area Admin (KF01.j, KF07.b)
+// Area Admin (KF01.j, KF05, KF07.b)
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', fn () => view('admin.dashboard'))->name('dashboard');
     Route::get('/katalog', [AdminKatalogController::class, 'index'])->name('katalog.index');
     Route::post('/kategori', [AdminKatalogController::class, 'storeKategori'])->name('kategori.store');
     Route::post('/produk', [AdminKatalogController::class, 'storeProduk'])->name('produk.store');
     Route::post('/produk/{produk}/unit', [AdminKatalogController::class, 'storeUnit'])->name('unit.store');
+
+    Route::get('/transaksi', [AdminTransaksiController::class, 'index'])->name('transaksi.index');
+    Route::get('/transaksi/{pesanan}', [AdminTransaksiController::class, 'show'])->name('transaksi.show');
+    Route::post('/transaksi/{pesanan}/verifikasi', [AdminTransaksiController::class, 'verifikasiPembayaran'])->name('transaksi.verifikasi');
+    Route::post('/transaksi/{pesanan}/serah-terima', [AdminTransaksiController::class, 'serahTerima'])->name('transaksi.serah-terima');
 });
