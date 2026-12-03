@@ -50,6 +50,7 @@ class DatabaseSeeder extends Seeder
             ['kunci' => 'wa_cs_24jam', 'nilai' => '6281200000001', 'keterangan' => 'Nomor WhatsApp CS 24 Jam'],
         ];
 
+        $this->call(KatalogSeeder::class);
         foreach ($pengaturan as $item) {
             DB::table('pengaturan')->updateOrInsert(['kunci' => $item['kunci']], $item);
         }
