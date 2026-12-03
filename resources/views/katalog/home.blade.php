@@ -25,7 +25,7 @@
         <div class="bg-white rounded-lg shadow border overflow-hidden flex flex-col">
             @unless(session('mode_teks'))
                 @if($item->gambarUtama())
-                    <img src="{{ asset($item->gambarUtama()) }}" alt="{{ $item->nama }}" class="w-full h-44 object-cover">
+                    <img src="{{ '/' . ltrim($item->gambarUtama(), '/') }}" alt="{{ $item->nama }}" class="w-full h-44 object-cover">
                 @endif
             @endunless
             <div class="p-4 flex-1 flex flex-col">
