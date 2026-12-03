@@ -3,19 +3,26 @@
 use App\Http\Controllers\AdminKatalogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KatalogController;
+use App\Http\Controllers\KeranjangController;
 use App\Http\Controllers\KetersediaanController;
+use App\Http\Controllers\PesananController;
 use App\Http\Controllers\ProfilController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
-// Katalog & Pencarian Publik (KF02, UCB00)
+// Katalog & Pencarian Publik (KF02, KF03)
 Route::get('/', [KatalogController::class, 'home'])->name('home');
 Route::get('/produk', [KatalogController::class, 'index'])->name('katalog.index');
 Route::get('/kategori/{slug}', [KatalogController::class, 'direktori'])->name('katalog.direktori');
 Route::get('/produk/{slug}', [KatalogController::class, 'show'])->name('katalog.show');
 Route::get('/produk/{produk}/cek-ketersediaan', [KetersediaanController::class, 'cek'])->name('katalog.cek-ketersediaan');
 Route::post('/mode-teks', [KatalogController::class, 'toggleModeTeks'])->name('mode-teks.toggle');
+
+// Keranjang Publik/Penyewa (KF04)
+Route::get('/keranjang', [KeranjangController::class, 'index'])->name('keranjang.index');
+Route::post('/keranjang/tambah/{produk}', [KeranjangController::class, 'tambah'])->name('keranjang.tambah');
+Route::delete('/keranjang/{key}', [KeranjangController::class, 'hapus'])->name('keranjang.hapus');
 
 // Guest Auth (KF01)
 Route::middleware('guest')->group(function () {
@@ -42,12 +49,17 @@ Route::middleware('auth')->group(function () {
     })->middleware('throttle:6,1')->name('verification.send');
 });
 
-// Area Penyewa (KF01.j)
+// Area Penyewa (KF01.j, KF04)
 Route::middleware(['auth', 'role:penyewa'])->prefix('penyewa')->name('penyewa.')->group(function () {
     Route::get('/dashboard', fn () => view('penyewa.dashboard'))->name('dashboard');
     Route::get('/profil', [ProfilController::class, 'edit'])->name('profil');
     Route::put('/profil', [ProfilController::class, 'update'])->name('profil.update');
     Route::post('/profil/ubah-kritis', [ProfilController::class, 'requestCriticalChange'])->name('profil.kritis');
+
+    Route::post('/checkout', [PesananController::class, 'checkout'])->name('checkout');
+    Route::get('/pesanan', [PesananController::class, 'index'])->name('pesanan.index');
+    Route::get('/pesanan/{pesanan}', [PesananController::class, 'show'])->name('pesanan.show');
+    Route::post('/pesanan/{pesanan}/batal', [PesananController::class, 'batal'])->name('pesanan.batal');
 });
 
 // Area Admin (KF01.j, KF07.b)

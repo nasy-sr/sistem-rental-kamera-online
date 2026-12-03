@@ -11,6 +11,8 @@
         <div class="flex items-center gap-5">
             <a href="{{ route('home') }}" class="font-bold text-lg">Rental Kamera Online</a>
             <a href="{{ route('katalog.index') }}" class="text-sm hover:underline">Semua Produk</a>
+            <a href="{{ route('keranjang.index') }}" class="text-sm hover:underline">Keranjang ({{ count(session('keranjang', [])) }})</a>
+            <a href="{{ route('keranjang.index') }}" class="text-sm hover:underline">Keranjang ({{ count(session('keranjang', [])) }})</a>
         </div>
         <div class="flex items-center gap-3 text-sm">
             <form method="POST" action="{{ route('mode-teks.toggle') }}" class="inline">
@@ -26,6 +28,8 @@
                     <a href="{{ route('admin.katalog.index') }}" class="underline">Kelola Katalog</a>
                 @else
                     <a href="{{ route('penyewa.dashboard') }}" class="underline">Dashboard</a>
+                    <a href="{{ route('penyewa.pesanan.index') }}" class="underline">Pesanan</a>
+                    <a href="{{ route('penyewa.pesanan.index') }}" class="underline">Pesanan</a>
                     <a href="{{ route('penyewa.profil') }}" class="underline">Profil</a>
                 @endif
                 <form method="POST" action="{{ route('logout') }}" class="inline">
