@@ -13,13 +13,13 @@ class AdminTransaksiController extends Controller
 {
     public function index()
     {
-        $pesanan = Pesanan::with(['pengguna', 'pembayaran', 'jaminan'])->latest()->paginate(15);
+        $pesanan = Pesanan::with(['pengguna', 'pembayaran', 'jaminan', 'pengembalian.inspeksiItems', 'denda'])->latest()->paginate(15);
         return view('admin.transaksi.index', compact('pesanan'));
     }
 
     public function show(Pesanan $pesanan)
     {
-        $pesanan->load(['pengguna', 'items.produk', 'items.unitAlat', 'pembayaran', 'jaminan']);
+        $pesanan->load(['pengguna', 'items.produk', 'items.unitAlat', 'pembayaran', 'jaminan', 'pengembalian.inspeksiItems', 'denda']);
         return view('admin.transaksi.show', compact('pesanan'));
     }
 

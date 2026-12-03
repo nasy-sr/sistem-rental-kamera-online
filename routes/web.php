@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminKatalogController;
+use App\Http\Controllers\AdminPengembalianController;
 use App\Http\Controllers\AdminTransaksiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KatalogController;
@@ -79,4 +80,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/transaksi/{pesanan}', [AdminTransaksiController::class, 'show'])->name('transaksi.show');
     Route::post('/transaksi/{pesanan}/verifikasi', [AdminTransaksiController::class, 'verifikasiPembayaran'])->name('transaksi.verifikasi');
     Route::post('/transaksi/{pesanan}/serah-terima', [AdminTransaksiController::class, 'serahTerima'])->name('transaksi.serah-terima');
+    Route::post('/transaksi/{pesanan}/pengembalian', [AdminPengembalianController::class, 'proses'])->name('transaksi.pengembalian');
+    Route::post('/transaksi/{pesanan}/lunasi-denda', [AdminPengembalianController::class, 'lunasiDenda'])->name('transaksi.lunasi-denda');
 });
