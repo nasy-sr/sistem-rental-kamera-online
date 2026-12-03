@@ -12,7 +12,6 @@
             <a href="{{ route('home') }}" class="font-bold text-lg">Rental Kamera Online</a>
             <a href="{{ route('katalog.index') }}" class="text-sm hover:underline">Semua Produk</a>
             <a href="{{ route('keranjang.index') }}" class="text-sm hover:underline">Keranjang ({{ count(session('keranjang', [])) }})</a>
-            <a href="{{ route('keranjang.index') }}" class="text-sm hover:underline">Keranjang ({{ count(session('keranjang', [])) }})</a>
         </div>
         <div class="flex items-center gap-3 text-sm">
             <form method="POST" action="{{ route('mode-teks.toggle') }}" class="inline">

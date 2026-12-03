@@ -5,7 +5,7 @@
     <div>
         @unless(session('mode_teks'))
             @if($produk->gambarUtama())
-                <img src="{{ asset($produk->gambarUtama()) }}" alt="{{ $produk->nama }}" class="w-full rounded-lg border">
+                <img src="{{ '/' . ltrim($produk->gambarUtama(), '/') }}" alt="{{ $produk->nama }}" class="w-full rounded-lg border">
             @endif
         @else
             <div class="p-6 border rounded bg-slate-100 text-sm text-slate-600">[Mode Teks Aktif – Gambar disembunyikan]</div>
