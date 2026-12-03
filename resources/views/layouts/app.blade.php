@@ -27,6 +27,8 @@
                     <a href="{{ route('admin.dashboard') }}" class="underline">Admin</a>
                     <a href="{{ route('admin.katalog.index') }}" class="underline">Kelola Katalog</a>
                     <a href="{{ route('admin.transaksi.index') }}" class="underline">Transaksi</a>
+                    <a href="{{ route('admin.pengguna.index') }}" class="underline">Pengguna</a>
+                    <a href="{{ route('admin.pengaturan.index') }}" class="underline">Pengaturan</a>
                 @else
                     <a href="{{ route('penyewa.dashboard') }}" class="underline">Dashboard</a>
                     <a href="{{ route('penyewa.pesanan.index') }}" class="underline">Pesanan</a>

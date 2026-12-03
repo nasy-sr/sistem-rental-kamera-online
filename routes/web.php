@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminKatalogController;
+use App\Http\Controllers\AdminPengaturanController;
 use App\Http\Controllers\AdminPengembalianController;
+use App\Http\Controllers\AdminPenggunaController;
 use App\Http\Controllers\AdminTransaksiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\KatalogController;
@@ -68,9 +71,11 @@ Route::middleware(['auth', 'role:penyewa'])->prefix('penyewa')->name('penyewa.')
     Route::post('/pembayaran/{pembayaran}/simulasi', [PembayaranController::class, 'simulasiBayar'])->name('pembayaran.simulasi');
 });
 
-// Area Admin (KF01.j, KF05, KF07.b)
+// Area Admin (KF01.j, KF05, KF06, KF07)
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', fn () => view('admin.dashboard'))->name('dashboard');
+    Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+    Route::get('/laporan/csv', [AdminDashboardController::class, 'exportCsv'])->name('laporan.csv');
+
     Route::get('/katalog', [AdminKatalogController::class, 'index'])->name('katalog.index');
     Route::post('/kategori', [AdminKatalogController::class, 'storeKategori'])->name('kategori.store');
     Route::post('/produk', [AdminKatalogController::class, 'storeProduk'])->name('produk.store');
@@ -82,4 +87,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::post('/transaksi/{pesanan}/serah-terima', [AdminTransaksiController::class, 'serahTerima'])->name('transaksi.serah-terima');
     Route::post('/transaksi/{pesanan}/pengembalian', [AdminPengembalianController::class, 'proses'])->name('transaksi.pengembalian');
     Route::post('/transaksi/{pesanan}/lunasi-denda', [AdminPengembalianController::class, 'lunasiDenda'])->name('transaksi.lunasi-denda');
+
+    Route::get('/pengguna', [AdminPenggunaController::class, 'index'])->name('pengguna.index');
+    Route::post('/pengguna/{user}/toggle', [AdminPenggunaController::class, 'toggleStatus'])->name('pengguna.toggle');
+    Route::post('/permintaan/{permintaan}', [AdminPenggunaController::class, 'prosesPermintaan'])->name('permintaan.proses');
+
+    Route::get('/pengaturan', [AdminPengaturanController::class, 'index'])->name('pengaturan.index');
+    Route::put('/pengaturan', [AdminPengaturanController::class, 'update'])->name('pengaturan.update');
 });
